@@ -1,0 +1,38 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# VS and VS Code
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# NuGet packages folder (keep packages.config)
+packages/
+
+# IIS Express
+/.idea/
+
+# Generated files
+*.cache
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Publish output
+publish/
+
+# ReSharper
+_ReSharper*/
+*.ReSharper
+
+# Misc
+Thumbs.db
+Desktop.ini
