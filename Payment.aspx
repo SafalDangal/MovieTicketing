@@ -106,8 +106,14 @@
                                 <asp:TextBox ID="PAYMENT_METHODTextBox" runat="server" Text='<%# Bind("PAYMENT_METHOD") %>' CssClass="form-control" />
                             </div>
                             <div class="form-group">
-                                <label for="PAYMENT_STATUSTextBox">PAYMENT_STATUS:</label>
-                                <asp:TextBox ID="PAYMENT_STATUSTextBox" runat="server" Text='<%# Bind("PAYMENT_STATUS") %>' CssClass="form-control" />
+                                <label for="PAYMENT_STATUSDropDownList">PAYMENT_STATUS:</label>
+                                <asp:DropDownList ID="PAYMENT_STATUSDropDownList" runat="server" SelectedValue='<%# Bind("PAYMENT_STATUS") %>' CssClass="form-control">
+                                    <asp:ListItem Text="Pending" Value="Pending" />
+                                    <asp:ListItem Text="Completed" Value="Completed" />
+                                    <asp:ListItem Text="Failed" Value="Failed" />
+                                    <asp:ListItem Text="Cancelled" Value="Cancelled" />
+                                    <asp:ListItem Text="Refunded" Value="Refunded" />
+                                </asp:DropDownList>
                             </div>
                             <asp:LinkButton ID="UpdateButton" runat="server" CausesValidation="True" CommandName="Update" Text="Update" CssClass="btn btn-primary" />
                             <asp:LinkButton ID="UpdateCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="Cancel" CssClass="btn btn-secondary" />
@@ -128,8 +134,14 @@
                                 <asp:TextBox ID="PAYMENT_METHODTextBox" runat="server" Text='<%# Bind("PAYMENT_METHOD") %>' CssClass="form-control" />
                             </div>
                             <div class="form-group">
-                                <label for="PAYMENT_STATUSTextBox">PAYMENT_STATUS:</label>
-                                <asp:TextBox ID="PAYMENT_STATUSTextBox" runat="server" Text='<%# Bind("PAYMENT_STATUS") %>' CssClass="form-control" />
+                                <label for="PAYMENT_STATUSDropDownList">PAYMENT_STATUS:</label>
+                                <asp:DropDownList ID="PAYMENT_STATUSDropDownList" runat="server" SelectedValue='<%# Bind("PAYMENT_STATUS") %>' CssClass="form-control">
+                                    <asp:ListItem Text="Pending" Value="Pending" />
+                                    <asp:ListItem Text="Completed" Value="Completed" />
+                                    <asp:ListItem Text="Failed" Value="Failed" />
+                                    <asp:ListItem Text="Cancelled" Value="Cancelled" />
+                                    <asp:ListItem Text="Refunded" Value="Refunded" />
+                                </asp:DropDownList>
                             </div>
                             <asp:LinkButton ID="InsertButton" runat="server" CausesValidation="True" CommandName="Insert" Text="Insert" CssClass="btn btn-success" />
                             <asp:LinkButton ID="InsertCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="Cancel" CssClass="btn btn-secondary" />
