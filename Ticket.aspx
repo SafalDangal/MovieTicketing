@@ -102,24 +102,32 @@
                         <asp:Label ID="TICKET_IDLabel1" runat="server" Text='<%# Eval("TICKET_ID") %>' CssClass="form-control" />
                     </div>
                     <div class="form-group">
-                        <label for="SHOW_TIME_IDTextBox">SHOW_TIME_ID:</label>
-                        <asp:TextBox ID="SHOW_TIME_IDTextBox" runat="server" Text='<%# Bind("SHOW_TIME_ID") %>' CssClass="form-control" />
+                        <label for="DropDownList1">SHOW_TIME_ID:</label>
+                        <asp:DropDownList ID="DropDownList1" runat="server" DataSourceID="SqlDataSource2" DataTextField="SHOW_TIME_ID" DataValueField="SHOW_TIME_ID" SelectedValue='<%# Bind("SHOW_TIME_ID") %>' CssClass="form-control">
+                        </asp:DropDownList>
+                        <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;SHOW_TIME_ID&quot; FROM &quot;SHOW_TIME&quot;"></asp:SqlDataSource>
                     </div>
                     <div class="form-group">
-                        <label for="CUSTOMER_IDTextBox">CUSTOMER_ID:</label>
-                        <asp:TextBox ID="CUSTOMER_IDTextBox" runat="server" Text='<%# Bind("CUSTOMER_ID") %>' CssClass="form-control" />
+                        <label for="DropDownList2">CUSTOMER_ID:</label>
+                        <asp:DropDownList ID="DropDownList2" runat="server" DataSourceID="SqlDataSource3" DataTextField="CUSTOMER_NAME" DataValueField="CUSTOMER_ID" SelectedValue='<%# Bind("CUSTOMER_ID") %>' CssClass="form-control">
+                        </asp:DropDownList>
+                        <asp:SqlDataSource ID="SqlDataSource3" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;CUSTOMER_ID&quot;, &quot;CUSTOMER_NAME&quot; FROM &quot;CUSTOMER&quot;"></asp:SqlDataSource>
                     </div>
                     <div class="form-group">
                         <label for="TICKET_PRICETextBox">TICKET_PRICE:</label>
                         <asp:TextBox ID="TICKET_PRICETextBox" runat="server" Text='<%# Bind("TICKET_PRICE") %>' CssClass="form-control" />
                     </div>
                     <div class="form-group">
-                        <label for="TICKET_STATUSTextBox">TICKET_STATUS:</label>
-                        <asp:TextBox ID="TICKET_STATUSTextBox" runat="server" Text='<%# Bind("TICKET_STATUS") %>' CssClass="form-control" />
+                        <label for="TICKET_STATUSDropDownList">TICKET_STATUS:</label>
+                        <asp:DropDownList ID="TICKET_STATUSDropDownList" runat="server" SelectedValue='<%# Bind("TICKET_STATUS") %>' CssClass="form-control">
+                            <asp:ListItem Text="Confirmed" Value="Confirmed" />
+                            <asp:ListItem Text="Pending" Value="Pending" />
+                            <asp:ListItem Text="Cancelled" Value="Cancelled" />
+                        </asp:DropDownList>
                     </div>
                     <div class="form-group">
                         <label for="BOOKING_TIMETextBox">BOOKING_TIME:</label>
-                        <asp:TextBox ID="BOOKING_TIMETextBox" runat="server" Text='<%# Bind("BOOKING_TIME") %>' CssClass="form-control" />
+                        <asp:TextBox ID="BOOKING_TIMETextBox" runat="server" Text='<%# Bind("BOOKING_TIME", "{0:yyyy-MM-ddTHH:mm}") %>' CssClass="form-control" TextMode="DateTimeLocal" />
                     </div>
                     <asp:LinkButton ID="UpdateButton" runat="server" CausesValidation="True" CommandName="Update" Text="Update" CssClass="btn btn-primary" />
                     <asp:LinkButton ID="UpdateCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="Cancel" CssClass="btn btn-secondary" />
@@ -136,20 +144,26 @@
                         <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;SHOW_TIME_ID&quot; FROM &quot;SHOW_TIME&quot;"></asp:SqlDataSource>
                     </div>
                     <div class="form-group">
-                        <label for="CUSTOMER_IDTextBox">CUSTOMER_ID:</label>
-                        <asp:TextBox ID="CUSTOMER_IDTextBox" runat="server" Text='<%# Bind("CUSTOMER_ID") %>' CssClass="form-control" />
+                        <label for="DropDownList2">CUSTOMER_ID:</label>
+                        <asp:DropDownList ID="DropDownList2" runat="server" DataSourceID="SqlDataSource3" DataTextField="CUSTOMER_NAME" DataValueField="CUSTOMER_ID" SelectedValue='<%# Bind("CUSTOMER_ID") %>' CssClass="form-control">
+                        </asp:DropDownList>
+                        <asp:SqlDataSource ID="SqlDataSource3" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;CUSTOMER_ID&quot;, &quot;CUSTOMER_NAME&quot; FROM &quot;CUSTOMER&quot;"></asp:SqlDataSource>
                     </div>
                     <div class="form-group">
                         <label for="TICKET_PRICETextBox">TICKET_PRICE:</label>
                         <asp:TextBox ID="TICKET_PRICETextBox" runat="server" Text='<%# Bind("TICKET_PRICE") %>' CssClass="form-control" />
                     </div>
                     <div class="form-group">
-                        <label for="TICKET_STATUSTextBox">TICKET_STATUS:</label>
-                        <asp:TextBox ID="TICKET_STATUSTextBox" runat="server" Text='<%# Bind("TICKET_STATUS") %>' CssClass="form-control" />
+                        <label for="TICKET_STATUSDropDownList">TICKET_STATUS:</label>
+                        <asp:DropDownList ID="TICKET_STATUSDropDownList" runat="server" SelectedValue='<%# Bind("TICKET_STATUS") %>' CssClass="form-control">
+                            <asp:ListItem Text="Confirmed" Value="Confirmed" />
+                            <asp:ListItem Text="Pending" Value="Pending" />
+                            <asp:ListItem Text="Cancelled" Value="Cancelled" />
+                        </asp:DropDownList>
                     </div>
                     <div class="form-group">
                         <label for="BOOKING_TIMETextBox">BOOKING_TIME:</label>
-                        <asp:TextBox ID="BOOKING_TIMETextBox" runat="server" Text='<%# Bind("BOOKING_TIME") %>' CssClass="form-control" />
+                        <asp:TextBox ID="BOOKING_TIMETextBox" runat="server" Text='<%# Bind("BOOKING_TIME", "{0:yyyy-MM-ddTHH:mm}") %>' CssClass="form-control" TextMode="DateTimeLocal" />
                     </div>
                     <asp:LinkButton ID="InsertButton" runat="server" CausesValidation="True" CommandName="Insert" Text="Insert" CssClass="btn btn-success" />
                     <asp:LinkButton ID="InsertCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="Cancel" CssClass="btn btn-secondary" />

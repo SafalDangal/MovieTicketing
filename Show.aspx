@@ -102,21 +102,20 @@
                                 <asp:Label ID="SHOW_IDLabel1" runat="server" Text='<%# Eval("SHOW_ID") %>' CssClass="form-control" />
                             </div>
                             <div class="form-group">
-                                <label for="MOVIE_IDTextBox">MOVIE_ID:</label>
-                                <asp:TextBox ID="MOVIE_IDTextBox" runat="server" Text='<%# Bind("MOVIE_ID") %>' CssClass="form-control" />
+                                <label for="DropDownList1">MOVIE_ID:</label>
+                                <asp:DropDownList ID="DropDownList1" runat="server" DataSourceID="SqlDataSource2" DataTextField="MOVIE_TITLE" DataValueField="MOVIE_ID" SelectedValue='<%# Bind("MOVIE_ID") %>' CssClass="form-control">
+                                </asp:DropDownList>
+                                <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;MOVIE_ID&quot;, &quot;MOVIE_TITLE&quot; FROM &quot;MOVIE&quot;"></asp:SqlDataSource>
                             </div>
                             <div class="form-group">
-                                <label for="HALL_IDTextBox">HALL_ID:</label>
-                                <asp:TextBox ID="HALL_IDTextBox" runat="server" Text='<%# Bind("HALL_ID") %>' CssClass="form-control" />
+                                <label for="DropDownList2">HALL_ID:</label>
+                                <asp:DropDownList ID="DropDownList2" runat="server" DataSourceID="SqlDataSource3" DataTextField="HALL_ID" DataValueField="HALL_ID" SelectedValue='<%# Bind("HALL_ID") %>' CssClass="form-control">
+                                </asp:DropDownList>
+                                <asp:SqlDataSource ID="SqlDataSource3" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;HALL_ID&quot; FROM &quot;HALL&quot;"></asp:SqlDataSource>
                             </div>
                             <div class="form-group">
-                                <label for="SHOW_DATEPicker">SHOW_DATE:</label>
-                                <div class="input-group date" id="SHOW_DATEPicker" data-target-input="nearest">
-                                    <asp:TextBox ID="SHOW_DATETextBox" runat="server" Text='<%# Bind("SHOW_DATE") %>' CssClass="form-control datetimepicker-input" data-target="#SHOW_DATEPicker" />
-                                    <div class="input-group-append" data-target="#SHOW_DATEPicker" data-toggle="datetimepicker">
-                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                    </div>
-                                </div>
+                                <label for="SHOW_DATETextBox">SHOW_DATE:</label>
+                                <asp:TextBox ID="SHOW_DATETextBox" runat="server" Text='<%# Bind("SHOW_DATE", "{0:yyyy-MM-ddTHH:mm}") %>' CssClass="form-control" TextMode="DateTimeLocal" />
                             </div>
                             <asp:LinkButton ID="UpdateButton" runat="server" CausesValidation="True" CommandName="Update" Text="Update" CssClass="btn btn-primary" />
                             <asp:LinkButton ID="UpdateCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="Cancel" CssClass="btn btn-secondary" />
@@ -139,13 +138,8 @@
                                 <asp:SqlDataSource ID="SqlDataSource3" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;HALL_ID&quot; FROM &quot;HALL&quot;"></asp:SqlDataSource>
                             </div>
                             <div class="form-group">
-                                <label for="SHOW_DATEPicker">SHOW_DATE:</label>
-                                <div class="input-group date" id="SHOW_DATEPicker" data-target-input="nearest">
-                                    <asp:TextBox ID="SHOW_DATETextBox" runat="server" Text='<%# Bind("SHOW_DATE") %>' CssClass="form-control datetimepicker-input" data-target="#SHOW_DATEPicker" />
-                                    <div class="input-group-append" data-target="#SHOW_DATEPicker" data-toggle="datetimepicker">
-                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                    </div>
-                                </div>
+                                <label for="SHOW_DATETextBox">SHOW_DATE:</label>
+                                <asp:TextBox ID="SHOW_DATETextBox" runat="server" Text='<%# Bind("SHOW_DATE", "{0:yyyy-MM-ddTHH:mm}") %>' CssClass="form-control" TextMode="DateTimeLocal" />
                             </div>
                             <asp:LinkButton ID="InsertButton" runat="server" CausesValidation="True" CommandName="Insert" Text="Insert" CssClass="btn btn-success" />
                             <asp:LinkButton ID="InsertCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="Cancel" CssClass="btn btn-secondary" />
@@ -157,13 +151,6 @@
                 </div>
             </div>
         </div>
-        <script>
-            $(function () {
-                $('#SHOW_DATEPicker').datetimepicker({
-                    format: 'YYYY-MM-DD HH:mm'
-                });
-            });
-        </script>
     </form>
 </body>
 </html>

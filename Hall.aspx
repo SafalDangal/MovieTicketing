@@ -94,8 +94,10 @@
                                 <asp:Label ID="HALL_IDLabel1" runat="server" Text='<%# Eval("HALL_ID") %>' CssClass="form-control" />
                             </div>
                             <div class="form-group">
-                                <label for="THEATRE_IDTextBox">THEATRE_ID:</label>
-                                <asp:TextBox ID="THEATRE_IDTextBox" runat="server" Text='<%# Bind("THEATRE_ID") %>' CssClass="form-control" />
+                                <label for="DropDownList1">THEATRE_ID:</label>
+                                <asp:DropDownList ID="DropDownList1" runat="server" DataSourceID="SqlDataSource2" DataTextField="THEATRE_NAME" DataValueField="THEATRE_ID" SelectedValue='<%# Bind("THEATRE_ID") %>' CssClass="form-control">
+                                </asp:DropDownList>
+                                <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;THEATRE_ID&quot;, &quot;THEATRE_NAME&quot; FROM &quot;THEATRE&quot;"></asp:SqlDataSource>
                             </div>
                             <div class="form-group">
                                 <label for="HALL_CAPACITYTextBox">HALL_CAPACITY:</label>

@@ -86,21 +86,30 @@
                             <asp:Parameter Name="SHOW_TIME_ID" Type="Decimal" />
                         </UpdateParameters>
                     </asp:SqlDataSource>
-                    <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;SHOW_TIME_ID&quot;, &quot;SHOW_TIME&quot; FROM &quot;SHOW_TIME&quot;"></asp:SqlDataSource>
-                    <asp:FormView ID="FormView1" runat="server" DataKeyNames="SHOW_TIME_ID" DataSourceID="SqlDataSource1" CssClass="mt-4">
+                    <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:ConnectionString %>" ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>" SelectCommand="SELECT &quot;SHOW_ID&quot; FROM &quot;SHOW&quot;"></asp:SqlDataSource>
+                    <asp:FormView ID="FormView1" runat="server" DataKeyNames="SHOW_TIME_ID" DataSourceID="SqlDataSource1" CssClass="mt-4" OnDataBound="ShowTimeForm_DataBound" OnItemInserting="ShowTimeForm_ItemInserting" OnItemUpdating="ShowTimeForm_ItemUpdating">
                 <EditItemTemplate>
                     <div class="form-group">
                         <label for="SHOW_TIME_IDLabel1">SHOW_TIME_ID:</label>
                         <asp:Label ID="SHOW_TIME_IDLabel1" runat="server" Text='<%# Eval("SHOW_TIME_ID") %>' CssClass="form-control" />
                     </div>
                     <div class="form-group">
-                        <label for="SHOW_IDTextBox">SHOW_ID:</label>
-                        <asp:TextBox ID="SHOW_IDTextBox" runat="server" Text='<%# Bind("SHOW_ID") %>' CssClass="form-control" />
+                        <label for="DropDownList1">SHOW_ID:</label>
+                        <asp:DropDownList ID="DropDownList1" runat="server" DataSourceID="SqlDataSource2" DataTextField="SHOW_ID" DataValueField="SHOW_ID" SelectedValue='<%# Bind("SHOW_ID") %>' CssClass="form-control">
+                        </asp:DropDownList>
                     </div>
                     <div class="form-group">
-                        <label for="DropDownList1">SHOW_TIME:</label>
-                        <asp:DropDownList ID="DropDownList1" runat="server" DataSourceID="SqlDataSource2" DataTextField="SHOW_TIME" DataValueField="SHOW_TIME_ID" SelectedValue='<%# Bind("SHOW_TIME_ID") %>' CssClass="form-control">
+                        <label for="SHOW_TIME_PERIOD">PERIOD:</label>
+                        <asp:DropDownList ID="SHOW_TIME_PERIOD" runat="server" CssClass="form-control">
+                            <asp:ListItem Text="Morning" Value="Morning" />
+                            <asp:ListItem Text="Day" Value="Day" />
+                            <asp:ListItem Text="Evening" Value="Evening" />
+                            <asp:ListItem Text="Night" Value="Night" />
                         </asp:DropDownList>
+                    </div>
+                    <div class="form-group">
+                        <label for="SHOW_TIMETextBox">SHOW_TIME:</label>
+                        <asp:TextBox ID="SHOW_TIMETextBox" runat="server" CssClass="form-control" TextMode="Time" />
                     </div>
                     <asp:LinkButton ID="UpdateButton" runat="server" CausesValidation="True" CommandName="Update" Text="Update" CssClass="btn btn-primary" />
                     <asp:LinkButton ID="UpdateCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="Cancel" CssClass="btn btn-secondary" />
@@ -111,13 +120,22 @@
                         <asp:TextBox ID="SHOW_TIME_IDTextBox" runat="server" Text='<%# Bind("SHOW_TIME_ID") %>' CssClass="form-control" />
                     </div>
                     <div class="form-group">
-                        <label for="SHOW_IDTextBox">SHOW_ID:</label>
-                        <asp:TextBox ID="SHOW_IDTextBox" runat="server" Text='<%# Bind("SHOW_ID") %>' CssClass="form-control" />
+                        <label for="DropDownList1">SHOW_ID:</label>
+                        <asp:DropDownList ID="DropDownList1" runat="server" DataSourceID="SqlDataSource2" DataTextField="SHOW_ID" DataValueField="SHOW_ID" SelectedValue='<%# Bind("SHOW_ID") %>' CssClass="form-control">
+                        </asp:DropDownList>
                     </div>
                     <div class="form-group">
-                        <label for="DropDownList1">SHOW_TIME:</label>
-                        <asp:DropDownList ID="DropDownList1" runat="server" DataSourceID="SqlDataSource2" DataTextField="SHOW_TIME" DataValueField="SHOW_TIME_ID" SelectedValue='<%# Bind("SHOW_TIME_ID") %>' CssClass="form-control">
+                        <label for="SHOW_TIME_PERIOD">PERIOD:</label>
+                        <asp:DropDownList ID="SHOW_TIME_PERIOD" runat="server" CssClass="form-control">
+                            <asp:ListItem Text="Morning" Value="Morning" />
+                            <asp:ListItem Text="Day" Value="Day" />
+                            <asp:ListItem Text="Evening" Value="Evening" />
+                            <asp:ListItem Text="Night" Value="Night" />
                         </asp:DropDownList>
+                    </div>
+                    <div class="form-group">
+                        <label for="SHOW_TIMETextBox">SHOW_TIME:</label>
+                        <asp:TextBox ID="SHOW_TIMETextBox" runat="server" CssClass="form-control" TextMode="Time" />
                     </div>
                     <asp:LinkButton ID="InsertButton" runat="server" CausesValidation="True" CommandName="Insert" Text="Insert" CssClass="btn btn-success" />
                     <asp:LinkButton ID="InsertCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="Cancel" CssClass="btn btn-secondary" />
@@ -129,6 +147,100 @@
                 </div>
             </div>
         </div>
+        <script runat="server">
+            protected void ShowTimeForm_DataBound(object sender, EventArgs e)
+            {
+                if (FormView1.CurrentMode != FormViewMode.Edit) return;
+
+                System.Data.DataRowView row = FormView1.DataItem as System.Data.DataRowView;
+                if (row == null) return;
+
+                string existing = Convert.ToString(row["SHOW_TIME"]);
+                DropDownList periodList = FormView1.FindControl("SHOW_TIME_PERIOD") as DropDownList;
+                TextBox timeText = FormView1.FindControl("SHOW_TIMETextBox") as TextBox;
+                if (periodList == null || timeText == null) return;
+
+                string period = ExtractPeriodInline(existing);
+                string time = ExtractTimeInline(existing);
+
+                if (periodList.Items.FindByValue(period) != null)
+                    periodList.SelectedValue = period;
+
+                timeText.Text = time;
+            }
+
+            protected void ShowTimeForm_ItemInserting(object sender, FormViewInsertEventArgs e)
+            {
+                DropDownList periodList = FormView1.FindControl("SHOW_TIME_PERIOD") as DropDownList;
+                TextBox timeText = FormView1.FindControl("SHOW_TIMETextBox") as TextBox;
+                e.Values["SHOW_TIME"] = BuildShowTimeInline(periodList, timeText);
+            }
+
+            protected void ShowTimeForm_ItemUpdating(object sender, FormViewUpdateEventArgs e)
+            {
+                DropDownList periodList = FormView1.FindControl("SHOW_TIME_PERIOD") as DropDownList;
+                TextBox timeText = FormView1.FindControl("SHOW_TIMETextBox") as TextBox;
+                e.NewValues["SHOW_TIME"] = BuildShowTimeInline(periodList, timeText);
+            }
+
+            private static string BuildShowTimeInline(DropDownList periodList, TextBox timeText)
+            {
+                string period = (periodList != null && !string.IsNullOrEmpty(periodList.SelectedValue))
+                    ? periodList.SelectedValue
+                    : "Morning";
+
+                string timeRaw = (timeText != null ? timeText.Text : string.Empty).Trim();
+                string formattedTime = "09:00 AM";
+
+                if (!string.IsNullOrEmpty(timeRaw))
+                {
+                    DateTime parsed;
+                    if (DateTime.TryParseExact(timeRaw, "HH:mm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out parsed))
+                        formattedTime = parsed.ToString("hh:mm tt", System.Globalization.CultureInfo.InvariantCulture);
+                    else if (DateTime.TryParse(timeRaw, out parsed))
+                        formattedTime = parsed.ToString("hh:mm tt", System.Globalization.CultureInfo.InvariantCulture);
+                }
+
+                return period + " " + formattedTime;
+            }
+
+            private static string ExtractPeriodInline(string value)
+            {
+                if (string.IsNullOrWhiteSpace(value)) return "Morning";
+                string normalized = value.ToLowerInvariant();
+                if (normalized.Contains("morning")) return "Morning";
+                if (normalized.Contains("day")) return "Day";
+                if (normalized.Contains("evening")) return "Evening";
+                if (normalized.Contains("night")) return "Night";
+                return "Morning";
+            }
+
+            private static string ExtractTimeInline(string value)
+            {
+                if (string.IsNullOrWhiteSpace(value)) return "";
+
+                System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(value, @"(\d{1,2}:\d{2}\s*[AaPp][Mm])");
+                if (m.Success)
+                {
+                    DateTime parsed;
+                    if (DateTime.TryParseExact(m.Groups[1].Value.Replace(" ", ""), "hh:mmtt", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out parsed))
+                        return parsed.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                    if (DateTime.TryParse(m.Groups[1].Value, out parsed))
+                        return parsed.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                }
+
+                m = System.Text.RegularExpressions.Regex.Match(value, @"(\d{1,2}:\d{2})");
+                if (m.Success)
+                {
+                    DateTime parsed;
+                    if (DateTime.TryParseExact(m.Groups[1].Value, "H:mm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out parsed) ||
+                        DateTime.TryParseExact(m.Groups[1].Value, "HH:mm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out parsed))
+                        return parsed.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                }
+
+                return "";
+            }
+        </script>
     </form>
 </body>
 </html>
